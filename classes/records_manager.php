@@ -25,7 +25,6 @@
 
 namespace tool_webanalytics;
 
-
 /**
  * Record manager that uses global CFG for storing records.
  *

@@ -22,6 +22,7 @@
  * @copyright 2021 Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_webanalytics;
 
 use tool_webanalytics\record;
