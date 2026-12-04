@@ -24,8 +24,8 @@
  */
 
 namespace tool_webanalytics;
-use tool_webanalytics\record;
 
+use tool_webanalytics\record;
 
 /**
  * Tests for record class.
