@@ -38,6 +38,10 @@ use watool_matomo\tool\tool;
 final class tool_test extends \advanced_testcase {
     /**
      * Build a tool instance with the given settings/record overrides.
+     *
+     * @param array $settings Overrides for Matomo settings.
+     * @param array $extra Overrides for the analytics record.
+     * @return tool
      */
     private function make_tool(array $settings = [], array $extra = []): tool {
         $record = new record((object) array_merge([
@@ -60,6 +64,11 @@ final class tool_test extends \advanced_testcase {
 
     /**
      * Invoke the protected might_encode() method via reflection.
+     *
+     * @param tool $tool Matomo tool under test.
+     * @param string $input Value to pass to the method.
+     * @param bool $encode Whether to URL-encode the value.
+     * @return string
      */
     private function call_might_encode(tool $tool, string $input, bool $encode): string {
         $ref = new \ReflectionMethod($tool, 'might_encode');
