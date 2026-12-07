@@ -39,7 +39,10 @@ function xmldb_tool_webanalytics_upgrade($oldversion): bool {
 
         $records = $DB->get_records('tool_webanalytics', ['type' => 'matomo']);
         foreach ($records as $record) {
-            $settings = unserialize($record->settings);
+            $settings = unserialize_array($record->settings);
+            if ($settings === false) {
+                throw new upgrade_exception('tool_webanalytics', 2020063001, "Invalid settings for analytics record {$record->id}");
+            }
             $settings['userid'] = 1;
             $settings['usefield'] = 'id';
             $record->settings = serialize($settings);
@@ -67,7 +70,11 @@ function xmldb_tool_webanalytics_upgrade($oldversion): bool {
 
         $records = $DB->get_records('tool_webanalytics');
         foreach ($records as $record) {
-            $record->settings = unserialize($record->settings);
+            $settings = unserialize_array($record->settings);
+            if ($settings === false) {
+                throw new upgrade_exception('tool_webanalytics', 2021053100, "Invalid settings for analytics record {$record->id}");
+            }
+            $record->settings = $settings;
             $config[$record->id] = $record;
         }
 

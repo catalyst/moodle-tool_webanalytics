@@ -195,7 +195,7 @@ final class records_manager_test extends \advanced_testcase {
                 'cleanurl' => 0,
                 'settings' => [],
             ],
-        ], unserialize($CFG->tool_webanalytics_records));
+        ], (array) unserialize_object($CFG->tool_webanalytics_records));
     }
 
     /**
@@ -257,7 +257,7 @@ final class records_manager_test extends \advanced_testcase {
                 'cleanurl' => 0,
                 'settings' => [],
             ],
-        ], unserialize($CFG->tool_webanalytics_records));
+        ], (array) unserialize_object($CFG->tool_webanalytics_records));
     }
 
     /**
@@ -291,6 +291,6 @@ final class records_manager_test extends \advanced_testcase {
                 'cleanurl' => 0,
                 'settings' => [],
             ],
-        ], unserialize($CFG->tool_webanalytics_records));
+        ], (array) unserialize_object($CFG->tool_webanalytics_records));
     }
 }

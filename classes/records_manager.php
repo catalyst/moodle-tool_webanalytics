@@ -61,7 +61,8 @@ class records_manager implements records_manager_interface {
             $CFG->{self::CONFIG_NAME} = serialize([]);
         }
 
-        $this->data = unserialize($CFG->{self::CONFIG_NAME});
+        // The stored array contains stdClass records, which unserialize_array() rejects.
+        $this->data = (array) unserialize_object($CFG->{self::CONFIG_NAME});
     }
 
     /**
