@@ -60,6 +60,7 @@ class tool extends tool_base {
         $template->scriptendpoint = !empty($settings['scriptendpoint']) ?
             $settings['scriptendpoint'] : self::SCRIPT_ENDPOINT;
         $template->imagetrack = $settings['imagetrack'];
+        $template->disablecookies = !empty($settings['disablecookies']);
 
         $template->userid = false;
 
@@ -96,6 +97,10 @@ class tool extends tool_base {
 
         $mform->addElement('checkbox', 'imagetrack', get_string('imagetrack', 'watool_matomo'));
         $mform->addHelpButton('imagetrack', 'imagetrack', 'watool_matomo');
+
+        $mform->addElement('checkbox', 'disablecookies', get_string('disablecookies', 'watool_matomo'));
+        $mform->addHelpButton('disablecookies', 'disablecookies', 'watool_matomo');
+        $mform->setDefault('disablecookies', 0);
 
         $mform->addElement('checkbox', 'userid', get_string('userid', 'watool_matomo'));
         $mform->addHelpButton('userid', 'userid', 'watool_matomo');
@@ -193,6 +198,7 @@ class tool extends tool_base {
         $settings['trackerendpoint'] = isset($data->trackerendpoint) ? $data->trackerendpoint : self::TRACKER_ENDPOINT;
         $settings['scriptendpoint'] = isset($data->scriptendpoint) ? $data->scriptendpoint : self::SCRIPT_ENDPOINT;
         $settings['imagetrack'] = isset($data->imagetrack) ? $data->imagetrack : 0;
+        $settings['disablecookies'] = isset($data->disablecookies) ? $data->disablecookies : 0;
         $settings['userid'] = isset($data->userid) ? $data->userid : 0;
         $settings['usefield'] = isset($data->usefield) ? $data->usefield : 'id';
 
@@ -215,6 +221,7 @@ class tool extends tool_base {
         $data->scriptendpoint = isset($data->settings['scriptendpoint']) ?
             $data->settings['scriptendpoint'] : self::SCRIPT_ENDPOINT;
         $data->imagetrack = isset($data->settings['imagetrack']) ? $data->settings['imagetrack'] : 0;
+        $data->disablecookies = isset($data->settings['disablecookies']) ? $data->settings['disablecookies'] : 0;
         $data->userid = isset($data->settings['userid']) ? $data->settings['userid'] : 1;
         $data->usefield = isset($data->settings['usefield']) ? $data->settings['usefield'] : 'id';
     }

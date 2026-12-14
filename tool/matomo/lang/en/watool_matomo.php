@@ -25,6 +25,8 @@
 
 defined('MOODLE_INTERNAL') || die;
 
+$string['disablecookies'] = 'Disable cookies';
+$string['disablecookies_help'] = 'If enabled, the Matomo tracker does not set any first-party cookie (_paq.push([\'disableCookies\'])). Visits are still counted, but returning visitors are recognised less accurately. In many jurisdictions cookieless tracking can be used without a consent banner, depending on the rest of the Matomo configuration.';
 $string['error:siteid'] = 'You must provide Site ID';
 $string['error:siteurl'] = 'You must provide site URL';
 $string['error:siteurlhttps'] = 'Please provide URL without http(s)';

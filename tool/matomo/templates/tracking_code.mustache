@@ -27,7 +27,8 @@
         "trackerendpoint": "piwik.php",
         "scriptendpoint": "piwik.js",
         "doctitle": "Page title",
-        "imagetrack": "Image tracking"
+        "imagetrack": "Image tracking",
+        "disablecookies": false
     }
 }}
 
@@ -43,11 +44,12 @@
 <script>
     var _paq = _paq || [];
     {{{doctitle}}}
+    {{#disablecookies}}_paq.push(['disableCookies']);{{/disablecookies}}
     {{#userid}}_paq.push(['setUserId', '{{{userid}}}']);{{/userid}}
     _paq.push(['trackPageView']);
     _paq.push(['enableLinkTracking']);
     _paq.push(['enableHeartBeatTimer', 30]);
-    _paq.push(['setSecureCookie', true]);
+    {{^disablecookies}}_paq.push(['setSecureCookie', true]);{{/disablecookies}}
 
     function embedTrackingCode() {
         var u='//{{{siteurl}}}/';
