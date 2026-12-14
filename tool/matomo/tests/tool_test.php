@@ -169,4 +169,49 @@ final class tool_test extends \advanced_testcase {
         $this->assertStringContainsString("setTrackerUrl', u+'infstats.php'", $output);
         $this->assertStringContainsString("g.src=p+'infstats.js'", $output);
     }
+
+    /**
+     * Test cookies stay enabled by default, so existing installations keep their behaviour.
+     */
+    public function test_get_tracking_code_keeps_cookies_by_default(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $output = $this->make_tool()->get_tracking_code();
+
+        $this->assertStringNotContainsString("'disableCookies'", $output);
+        $this->assertStringContainsString("_paq.push(['setSecureCookie', true]);", $output);
+    }
+
+    /**
+     * Test cookieless tracking: disableCookies is pushed before the page view and no cookie option is set.
+     */
+    public function test_get_tracking_code_disable_cookies(): void {
+        $this->resetAfterTest();
+        $this->setAdminUser();
+
+        $output = $this->make_tool(['disablecookies' => 1])->get_tracking_code();
+
+        $disable = strpos($output, "_paq.push(['disableCookies']);");
+        $this->assertNotFalse($disable);
+        $this->assertLessThan(strpos($output, "_paq.push(['trackPageView']);"), $disable);
+        $this->assertStringNotContainsString('setSecureCookie', $output);
+    }
+
+    /**
+     * Test the cookie setting round-trips through the settings form.
+     */
+    public function test_form_settings_disable_cookies_round_trip(): void {
+        $tool = $this->make_tool();
+
+        $settings = $tool->form_build_settings((object) ['siteid' => 3, 'siteurl' => 'matomo.example.com',
+            'disablecookies' => 1]);
+        $this->assertEquals(1, $settings['disablecookies']);
+
+        $this->assertEquals(0, $tool->form_build_settings((object) ['siteid' => 3])['disablecookies']);
+
+        $data = (object) ['settings' => $settings];
+        $tool->form_set_data($data);
+        $this->assertEquals(1, $data->disablecookies);
+    }
 }
