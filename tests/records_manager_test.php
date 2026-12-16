@@ -86,12 +86,14 @@ final class records_manager_test extends \advanced_testcase {
     public function test_is_ready(): void {
         global $CFG;
         $this->resetAfterTest();
-        $manager = new records_manager();
-
-        $this->assertTrue($manager->is_ready());
 
         unset($CFG->tool_webanalytics_records);
+        $manager = new records_manager();
         $this->assertFalse($manager->is_ready());
+        $this->assertFalse(isset($CFG->tool_webanalytics_records));
+
+        $manager->save(new record((object) ['id' => 'test1', 'type' => 'test 1']));
+        $this->assertTrue($manager->is_ready());
     }
 
     /**

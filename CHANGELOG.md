@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Skip adding tracking code on pages when no trackers have ever been saved.
 - Make page titles safe in the Google Universal Analytics tracking code, including titles with quotes or line breaks.
 
 ## [2024101807] - 2026-12-16

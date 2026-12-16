@@ -58,7 +58,8 @@ class records_manager implements records_manager_interface {
         global $CFG;
 
         if (!isset($CFG->{self::CONFIG_NAME})) {
-            $CFG->{self::CONFIG_NAME} = serialize([]);
+            $this->data = [];
+            return;
         }
 
         // The stored array contains stdClass records, which unserialize_array() rejects.
