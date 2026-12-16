@@ -33,7 +33,7 @@ admin_externalpage_setup('tool_webanalytics_manage');
 
 $action = 'delete';
 $id = required_param('id', PARAM_ALPHANUM);
-$confirm = optional_param('confirm', '', PARAM_ALPHANUM);
+$confirm = optional_param('confirm', 0, PARAM_BOOL);
 
 $manageurl = new moodle_url('/admin/tool/webanalytics/manage.php');
 
@@ -43,9 +43,12 @@ if (empty($manager->get($id))) {
     throw new moodle_exception('not_found', 'tool_webanalytics', $manageurl);
 }
 
-if ($confirm != md5($id)) {
-    $confirmstring = get_string($action . '_confirm', 'tool_webanalytics', $id);
-    $cinfirmoptions = ['action' => $action, 'id' => $id, 'confirm' => md5($id), 'sesskey' => sesskey()];
+if (!$confirm) {
+    $confirmstring = get_string($action . '_confirm', 'tool_webanalytics', [
+        'name' => s($manager->get($id)->get_property('name')),
+        'id' => $id,
+    ]);
+    $cinfirmoptions = ['action' => $action, 'id' => $id, 'confirm' => 1];
     $deleteurl = new moodle_url('/admin/tool/webanalytics/delete.php', $cinfirmoptions);
 
     $PAGE->navbar->add(get_string($action . '_breadcrumb', 'tool_webanalytics'));
@@ -54,7 +57,8 @@ if ($confirm != md5($id)) {
     echo $OUTPUT->heading(get_string($action . '_heading', 'tool_webanalytics'));
     echo $OUTPUT->confirm($confirmstring, $deleteurl, $manageurl);
     echo $OUTPUT->footer();
-} else if (data_submitted() && confirm_sesskey()) {
+} else {
+    require_sesskey();
     $manager->delete($id);
     redirect($manageurl);
 }

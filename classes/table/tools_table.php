@@ -136,10 +136,28 @@ class tools_table extends flexible_table {
             get_string('edit')
         );
 
+        $id = $record->get_property('id');
         $buttons[] = self::format_icon_link(
-            new moodle_url('/admin/tool/webanalytics/delete.php', ['id' => $record->get_property('id')]),
+            new moodle_url('/admin/tool/webanalytics/delete.php', [
+                'id' => $id,
+                'confirm' => 1,
+                'sesskey' => sesskey(),
+            ]),
             't/delete',
-            get_string('delete')
+            get_string('delete'),
+            'moodle',
+            [],
+            new \confirm_action(
+                get_string('delete_confirm', 'tool_webanalytics', [
+                    'name' => s($record->get_property('name')),
+                    'id' => $id,
+                ]),
+                null,
+                get_string('delete'),
+                get_string('cancel'),
+                get_string('delete_heading', 'tool_webanalytics'),
+                'delete'
+            )
         );
 
         return html_writer::tag('nobr', implode('&nbsp;', $buttons));
@@ -153,10 +171,11 @@ class tools_table extends flexible_table {
      * @param string $alt The alt text for the icon.
      * @param string $iconcomponent The icon component.
      * @param array $options Display options.
+     * @param \component_action|null $action Optional action, such as a confirm dialogue.
      *
      * @return  string
      */
-    public static function format_icon_link($url, $icon, $alt, $iconcomponent = 'moodle', $options = []) {
+    public static function format_icon_link($url, $icon, $alt, $iconcomponent = 'moodle', $options = [], $action = null) {
         global $OUTPUT;
 
         return $OUTPUT->action_icon(
@@ -164,7 +183,7 @@ class tools_table extends flexible_table {
             new \pix_icon($icon, $alt, $iconcomponent, [
                 'title' => $alt,
             ]),
-            null,
+            $action,
             $options
         );
     }
