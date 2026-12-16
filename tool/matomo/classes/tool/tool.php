@@ -111,21 +111,27 @@ class tool extends tool_base {
         $mform->addHelpButton('userid', 'userid', 'watool_matomo');
         $mform->setDefault('userid', 1);
 
-        $choices = [
-            'id' => 'id',
-            'username' => 'username',
+        $radios = [
+            $mform->createElement('radio', 'usefield', '', 'id', 'id', ['id' => 'id_usefield_id']),
+            $mform->createElement('radio', 'usefield', '', 'username', 'username', ['id' => 'id_usefield_username']),
         ];
 
-        $mform->addElement('select', 'usefield', get_string('usefield', 'watool_matomo'), $choices);
-        $mform->addHelpButton('usefield', 'usefield', 'watool_matomo');
+        $mform->addGroup($radios, 'usefieldgroup', get_string('usefield', 'watool_matomo'), '<br>', false);
+        $mform->addHelpButton('usefieldgroup', 'usefield', 'watool_matomo');
         $mform->setType('usefield', PARAM_TEXT);
+        $mform->setDefault('usefield', 'id');
 
         $mform->disabledIf('usefield', 'userid');
 
         $mform->addElement('header', 'urloverridesheader', get_string('urloverridesheader', 'watool_matomo'));
         $mform->addElement('static', 'urloverridesdesc', '', get_string('urloverridesdesc', 'watool_matomo'));
 
-        $mform->addElement('text', 'piwikjsurl', get_string('piwikjsurl', 'watool_matomo'));
+        $mform->addElement(
+            'text',
+            'piwikjsurl',
+            get_string('piwikjsurl', 'watool_matomo'),
+            ['size' => 60, 'placeholder' => 'cdn.example.com/matomo']
+        );
         $mform->addHelpButton('piwikjsurl', 'piwikjsurl', 'watool_matomo');
         $mform->setType('piwikjsurl', PARAM_URL);
         $mform->setDefault('piwikjsurl', '');
