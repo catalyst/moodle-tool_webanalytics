@@ -8,4 +8,5 @@
 
 ### Fixed
 
+- Privacy information for Matomo now says the username can be sent to Matomo, not only the user ID.
 - Tighten validation of the tracker ID when editing or deleting a tracker.
