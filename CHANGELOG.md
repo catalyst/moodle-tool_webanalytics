@@ -1,5 +1,11 @@
 # Changelog
 
+## [2024101808] - 2026-12-16
+
+### Fixed
+
+- Make page titles safe in the Google Universal Analytics tracking code, including titles with quotes or line breaks.
+
 ## [2024101807] - 2026-12-16
 
 ### Added
