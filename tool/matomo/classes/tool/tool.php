@@ -85,7 +85,12 @@ class tool extends tool_base {
      * @return void
      */
     public function form_add_settings_elements(\MoodleQuickForm &$mform) {
-        $mform->addElement('text', 'siteurl', get_string('siteurl', 'watool_matomo'));
+        $mform->addElement(
+            'text',
+            'siteurl',
+            get_string('siteurl', 'watool_matomo'),
+            ['size' => 60, 'placeholder' => 'matomo.example.com']
+        );
         $mform->addHelpButton('siteurl', 'siteurl', 'watool_matomo');
         $mform->setType('siteurl', PARAM_TEXT);
         $mform->addRule('siteurl', get_string('required'), 'required', null, 'client');
