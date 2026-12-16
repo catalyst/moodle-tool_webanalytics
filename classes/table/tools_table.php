@@ -82,7 +82,12 @@ class tools_table extends flexible_table {
      * @return string
      */
     public function col_name(record_interface $record) {
-        return s($record->get_property('name'));
+        $url = new moodle_url('/admin/tool/webanalytics/edit.php', [
+            'edit' => $record->get_property('id'),
+            'type' => $record->get_property('type'),
+        ]);
+
+        return html_writer::link($url, s($record->get_property('name')));
     }
 
     /**
