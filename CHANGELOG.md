@@ -4,6 +4,7 @@
 
 ### Added
 
+- List each configured tracker under Web Analytics in the site administration menu and admin search.
 - Record creating, changing, enabling, disabling and deleting a tracker in the site log.
 
 ### Fixed
