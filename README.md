@@ -41,7 +41,7 @@ The plugin currently supports following analytics tools.
 - Choose whether you want image fallback tracking
 - Choose whether you want cookieless tracking (off by default)
 - Enter the URL to your Matomo install excluding http/https and trailing slashes
-- Choose whether you want to track admins (not recommended)
+- Choose whether you want to track admins
 - Choose whether you want to send Clean URLs (recommended): Matomo will aggregate Page Titles and show a nice waterfall cascade of all sites, 
 - Set alternative piwik.js URL for any purpose
 including categories and action types
@@ -51,7 +51,7 @@ including categories and action types
 ### Google Universal Analytics
 - Plugin modifies the page speed sample to have 50% of your visitors samples for page speed instead of 1% making it much more useful
 - Set your Google tracking ID
-- Choose whether you want to track admins (not recommended)
+- Choose whether you want to track admins
 - Choose whether you want to send Clean URLs (not recommended): Google analytics will no longer be able to use overlays and linking back to your Moodle site
 - Choose whether you want to send User ID reference
 - Choose whether you want to anonymize the IP address of the hit sent to Google Analytics
@@ -64,7 +64,7 @@ including categories and action types
 ### Google Legacy Analytics (soon deprecated by Google)
 - Plugin modifies the page speed sample to have 50% of your visitors samples for page speed instead of 1% making it much more useful
 - Set your Google tracking ID
-- Choose whether you want to track admins (not recommended)
+- Choose whether you want to track admins
 - Choose whether you want to send Clean URLs (not recommended): Google analytics will no longer be able to use overlays and linking back to your Moodle site
 
 ## Developer notes
