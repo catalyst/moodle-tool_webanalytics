@@ -2,6 +2,10 @@
 
 ## [2024101808] - 2026-12-16
 
+### Changed
+
+- Track admin users by default when adding a new tracker.
+
 ### Fixed
 
 - Skip adding tracking code on pages when no trackers have ever been saved.
