@@ -58,7 +58,7 @@ class tools_table extends flexible_table {
         parent::__construct('tool_wa_manage_' . $id);
 
         $this->define_baseurl($PAGE->url);
-        $this->set_attribute('class', 'generaltable admintable');
+        $this->set_attribute('class', 'generaltable admintable w-auto');
 
         $this->define_columns([
             'name',
