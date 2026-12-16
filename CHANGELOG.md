@@ -6,6 +6,7 @@
 
 - Track admin users by default when adding a new tracker.
 - Make the Matomo URL fields wider and show an example of the expected format.
+- Collapse the Matomo URL overrides section unless it has been customised.
 - Confirm deleting a tracker in a pop-up on the manage page, showing the tracker's name, instead of opening a separate page.
 
 ### Fixed

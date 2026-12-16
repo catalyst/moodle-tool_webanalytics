@@ -153,6 +153,13 @@ class tool extends tool_base {
         );
         $mform->addHelpButton('scriptendpoint', 'scriptendpoint', 'watool_matomo');
         $mform->setType('scriptendpoint', PARAM_FILE);
+
+        // Collapse the overrides unless something has been customised.
+        $settings = $this->record->get_property('settings');
+        $customised = !empty($settings['piwikjsurl'])
+            || (!empty($settings['trackerendpoint']) && $settings['trackerendpoint'] !== self::TRACKER_ENDPOINT)
+            || (!empty($settings['scriptendpoint']) && $settings['scriptendpoint'] !== self::SCRIPT_ENDPOINT);
+        $mform->setExpanded('urloverridesheader', $customised);
     }
 
     /**
