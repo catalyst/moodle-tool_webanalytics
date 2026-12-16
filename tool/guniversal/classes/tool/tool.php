@@ -48,10 +48,13 @@ class tool extends tool_base {
         $template->analyticsid = $settings['siteid'];
 
         if (!empty($this->record->get_property('cleanurl'))) {
-            $template->addition = "{'hitType' : 'pageview',
-                'page' : '" . $this->trackurl(true, true) . "',
-                'title' : '" . addslashes(format_string($PAGE->heading)) . "'
-                }";
+            $hit = [
+                'hitType' => 'pageview',
+                'page' => $this->trackurl(true, true),
+                'title' => format_string($PAGE->heading, true, ['escape' => false]),
+            ];
+            // The value is printed unescaped inside a script block, so encode anything that could close it.
+            $template->addition = json_encode($hit, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
         } else {
             $template->addition = "'pageview'";
         }
