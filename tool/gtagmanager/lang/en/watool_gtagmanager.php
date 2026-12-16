@@ -26,6 +26,8 @@
 defined('MOODLE_INTERNAL') || die;
 
 $string['pluginname'] = 'Google Tag Manager';
-$string['privacy:metadata'] = 'Google Tag Manager does not store or send any user data';
+$string['privacy:metadata:watool_gtagmanager'] = 'The Google Tag Manager code in every page sends visitor activity from the browser to Google, and then to any services configured in the container.';
+$string['privacy:metadata:watool_gtagmanager:ipaddress'] = 'The IP address of the visitor is sent to Google when a page is viewed.';
+$string['privacy:metadata:watool_gtagmanager:pageurl'] = 'The URL of each page viewed is sent to Google, and can be passed on by the configured tags.';
 $string['siteid'] = 'Container ID';
 $string['siteid_help'] = 'Enter your Container ID for Google Tag Manage';

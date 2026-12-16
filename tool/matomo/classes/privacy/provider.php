@@ -51,6 +51,8 @@ class provider implements
 
         $collection->add_external_location_link('watool_matomo', [
             'userid' => 'privacy:metadata:watool_matomo:userid',
+            'pageurl' => 'privacy:metadata:watool_matomo:pageurl',
+            'ipaddress' => 'privacy:metadata:watool_matomo:ipaddress',
             'username' => 'privacy:metadata:watool_matomo:username',
         ], 'privacy:metadata:watool_matomo');
 
