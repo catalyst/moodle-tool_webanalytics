@@ -51,6 +51,8 @@ class provider implements
 
         $collection->add_external_location_link('watool_guniversal', [
             'userid' => 'privacy:metadata:watool_guniversal:userid',
+            'pageurl' => 'privacy:metadata:watool_guniversal:pageurl',
+            'ipaddress' => 'privacy:metadata:watool_guniversal:ipaddress',
         ], 'privacy:metadata:watool_guniversal');
 
         return $collection;

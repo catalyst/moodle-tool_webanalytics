@@ -27,6 +27,8 @@ defined('MOODLE_INTERNAL') || die;
 
 $string['error:siteid'] = 'You must provide Google Analytics ID';
 $string['pluginname'] = 'Google Analytics (deprecated)';
-$string['privacy:metadata'] = 'Google Analytics does not store or send any user data';
+$string['privacy:metadata:watool_ganalytics'] = 'Google Analytics tracking code in every page sends visitor activity from the browser to Google.';
+$string['privacy:metadata:watool_ganalytics:ipaddress'] = 'The IP address of the visitor is sent to Google when a page is viewed.';
+$string['privacy:metadata:watool_ganalytics:pageurl'] = 'The URL of each page viewed is sent to Google to record page views.';
 $string['siteid'] = 'Google Analytics ID';
 $string['siteid_help'] = 'Enter your Google Analytics ID';

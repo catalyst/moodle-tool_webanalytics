@@ -1,5 +1,13 @@
 # Changelog
 
+## [2024101806] - 2026-12-16
+
+### Fixed
+
+- Privacy information for Google Analytics and Google Tag Manager now says that page views and visitor IP addresses are sent to Google, instead of claiming no data is sent.
+- Privacy information for Google Universal Analytics and Matomo now also says that page views and visitor IP addresses are sent.
+- Privacy information for Matomo now says the username can be sent to Matomo, not only the user ID.
+
 ## [2024101805] - 2026-12-16
 
 ### Added
