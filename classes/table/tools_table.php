@@ -82,7 +82,7 @@ class tools_table extends flexible_table {
      * @return string
      */
     public function col_name(record_interface $record) {
-        return $record->get_property('name');
+        return s($record->get_property('name'));
     }
 
     /**
