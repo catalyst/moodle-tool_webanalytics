@@ -26,11 +26,31 @@
 defined('MOODLE_INTERNAL') || die;
 
 if (is_siteadmin()) {
-    $externalpage = new admin_externalpage(
-        'tool_webanalytics_manage',
-        get_string('pluginname', 'tool_webanalytics'),
-        new moodle_url('/admin/tool/webanalytics/manage.php')
-    );
+    $ADMIN->add('tools', new admin_category('tool_webanalytics_category', get_string('pluginname', 'tool_webanalytics')));
 
-    $ADMIN->add('tools', $externalpage);
+    $ADMIN->add('tool_webanalytics_category', new admin_externalpage(
+        'tool_webanalytics_manage',
+        get_string('manage', 'tool_webanalytics'),
+        new moodle_url('/admin/tool/webanalytics/manage.php')
+    ));
+
+    // List every configured tracker so they can be found and opened from the admin tree and search.
+    $manager = new \tool_webanalytics\records_manager();
+    foreach ($manager->get_all() as $record) {
+        $id = $record->get_property('id');
+        $name = $record->get_property('name');
+        if ($name === '' || $name === null) {
+            $name = $record->get_property('type');
+        }
+        $title = s($name);
+        if (!$record->is_enabled()) {
+            $title .= ' ' . get_string('disabledsuffix', 'tool_webanalytics');
+        }
+
+        $ADMIN->add('tool_webanalytics_category', new admin_externalpage(
+            'tool_webanalytics_record_' . $id,
+            $title,
+            new moodle_url('/admin/tool/webanalytics/edit.php', ['edit' => $id, 'type' => $record->get_property('type')])
+        ));
+    }
 }
