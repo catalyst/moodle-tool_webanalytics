@@ -39,7 +39,7 @@ The plugin currently supports following analytics tools.
 ### Matomo (formerly Piwik)
 - Set the Site ID
 - Choose whether you want image fallback tracking
-- Choose whether you want cookieless tracking (`disableCookies`)
+- Choose whether you want cookieless tracking (off by default)
 - Enter the URL to your Matomo install excluding http/https and trailing slashes
 - Choose whether you want to track admins (not recommended)
 - Choose whether you want to send Clean URLs (recommended): Matomo will aggregate Page Titles and show a nice waterfall cascade of all sites, 

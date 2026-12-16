@@ -1,5 +1,11 @@
 # Changelog
 
+## [2024101807] - 2026-12-16
+
+### Added
+
+- Add a Matomo option to turn off tracking cookies.
+
 ## [2024101806] - 2026-12-16
 
 ### Fixed
