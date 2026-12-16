@@ -142,8 +142,20 @@ class records_manager implements records_manager_interface {
             } while (key_exists($datarecord->id, $this->data));
         }
 
+        $isnew = !isset($this->data[$datarecord->id]);
         $this->data[$datarecord->id] = $datarecord;
         $this->save_data();
+
+        // Settings and tracking IDs are deliberately left out of the log.
+        $eventclass = $isnew ? event\record_created::class : event\record_updated::class;
+        $eventclass::create([
+            'other' => [
+                'recordid' => $datarecord->id,
+                'name' => $datarecord->name,
+                'type' => $datarecord->type,
+                'enabled' => (int) $datarecord->enabled,
+            ],
+        ])->trigger();
 
         return $datarecord->id;
     }
@@ -158,8 +170,17 @@ class records_manager implements records_manager_interface {
      */
     public function delete(string $id) {
         if (isset($this->data[$id])) {
+            $deleted = $this->data[$id];
             unset($this->data[$id]);
             $this->save_data();
+
+            event\record_deleted::create([
+                'other' => [
+                    'recordid' => $id,
+                    'name' => $deleted->name ?? '',
+                    'type' => $deleted->type ?? '',
+                ],
+            ])->trigger();
         }
     }
 

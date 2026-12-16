@@ -293,4 +293,25 @@ final class records_manager_test extends \advanced_testcase {
             ],
         ], (array) unserialize_object($CFG->tool_webanalytics_records));
     }
+
+    /**
+     * Test create, update and delete each trigger an event.
+     */
+    public function test_events(): void {
+        $this->resetAfterTest();
+        $sink = $this->redirectEvents();
+
+        $manager = new records_manager();
+        $id = $manager->save(new record((object) ['name' => 'A', 'enabled' => 1, 'type' => 'matomo']));
+        $manager->save(new record((object) ['id' => $id, 'name' => 'A', 'enabled' => 0, 'type' => 'matomo']));
+        $manager->delete($id);
+
+        $events = $sink->get_events();
+        $this->assertCount(3, $events);
+        $this->assertInstanceOf(\tool_webanalytics\event\record_created::class, $events[0]);
+        $this->assertInstanceOf(\tool_webanalytics\event\record_updated::class, $events[1]);
+        $this->assertInstanceOf(\tool_webanalytics\event\record_deleted::class, $events[2]);
+        $this->assertSame($id, $events[1]->other['recordid']);
+        $this->assertSame(0, $events[1]->other['enabled']);
+    }
 }
