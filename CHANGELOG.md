@@ -5,6 +5,7 @@
 ### Changed
 
 - Track admin users by default when adding a new tracker.
+- Confirm deleting a tracker in a pop-up on the manage page, showing the tracker's name, instead of opening a separate page.
 
 ### Fixed
 
