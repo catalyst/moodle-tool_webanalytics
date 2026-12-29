@@ -25,6 +25,7 @@
 
 namespace tool_webanalytics;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\injector;
 use tool_webanalytics\records_manager;
 use tool_webanalytics\record;
@@ -34,8 +35,8 @@ use tool_webanalytics\record;
  *
  * @copyright  2021 Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \tool_webanalytics\injector
  */
+#[CoversClass(injector::class)]
 final class injector_test extends \advanced_testcase {
     /**
      * Test render empty tracking code without any config.
