@@ -29,6 +29,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
 use watool_guniversal\tool\tool;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Tests for the Google Universal Analytics tool.
  *

@@ -29,6 +29,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
 use watool_matomo\tool\tool;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Security tests for the Matomo analytics tool.
  *

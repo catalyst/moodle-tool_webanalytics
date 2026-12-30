@@ -28,6 +28,9 @@ namespace tool_webanalytics;
 use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Tests for record class.
  *

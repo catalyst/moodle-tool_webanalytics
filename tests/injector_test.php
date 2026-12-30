@@ -30,6 +30,9 @@ use tool_webanalytics\injector;
 use tool_webanalytics\records_manager;
 use tool_webanalytics\record;
 
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
+
 /**
  * Tests for injector class.
  *
