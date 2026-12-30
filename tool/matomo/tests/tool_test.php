@@ -25,6 +25,7 @@
 
 namespace watool_matomo;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
 use watool_matomo\tool\tool;
 
@@ -33,8 +34,8 @@ use watool_matomo\tool\tool;
  *
  * @copyright  2026 Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \watool_matomo\tool\tool
  */
+#[CoversClass(tool::class)]
 final class tool_test extends \advanced_testcase {
     /**
      * Build a tool instance with the given settings/record overrides.
