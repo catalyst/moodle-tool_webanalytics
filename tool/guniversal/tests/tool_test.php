@@ -25,16 +25,20 @@
 
 namespace watool_guniversal;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
 use watool_guniversal\tool\tool;
+
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
 
 /**
  * Tests for the Google Universal Analytics tool.
  *
  * @copyright  2026 Catalyst IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \watool_guniversal\tool\tool
  */
+#[CoversClass(tool::class)]
 final class tool_test extends \advanced_testcase {
     /**
      * Page headings cannot break out of the JavaScript string or the script element.

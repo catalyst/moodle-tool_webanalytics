@@ -25,15 +25,19 @@
 
 namespace tool_webanalytics;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use tool_webanalytics\record;
+
+// PHPUnit attributes are plain comments on PHP < 8.0, so the PHPCompatibility warning is safe to ignore.
+// phpcs:disable PHPCompatibility.Attributes.NewAttributes
 
 /**
  * Tests for record class.
  *
  * @copyright  2020 Catalyst IT
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \tool_webanalytics\record
  */
+#[CoversClass(record::class)]
 final class record_test extends \advanced_testcase {
     /**
      * Test data
@@ -94,12 +98,12 @@ final class record_test extends \advanced_testcase {
     /**
      * Test correct default data.
      *
-     * @dataProvider default_values_data_provider
-     * @param string $name Name.
-     * @param mixed $value Value.
+     * Iterates the provider cases directly so they run on PHPUnit 9.6 (Moodle 4.x) as well.
      */
-    public function test_has_correct_default_values($name, $value): void {
-        $this->assertEquals($value, $this->record->get_property($name));
+    public function test_has_correct_default_values(): void {
+        foreach (self::default_values_data_provider() as $index => [$name, $value]) {
+            $this->assertEquals($value, $this->record->get_property($name), 'Case ' . $index . ' (' . $name . ')');
+        }
     }
 
     /**
@@ -205,35 +209,37 @@ final class record_test extends \advanced_testcase {
     /**
      * Test that return empty array of invalid settings set.
      *
-     * @dataProvider not_array_settings_data_provider
-     * @param mixed $settings Test settings.
+     * Iterates the provider cases directly so they run on PHPUnit 9.6 (Moodle 4.x) as well.
      */
-    public function test_return_empty_settings_if_they_are_not_array($settings): void {
-        $this->data->settings = $settings;
-        $this->record = new record($this->data);
+    public function test_return_empty_settings_if_they_are_not_array(): void {
+        foreach (self::not_array_settings_data_provider() as $index => [$settings]) {
+            $this->data->settings = $settings;
+            $this->record = new record($this->data);
 
-        $this->assertEquals([], $this->record->get_property('settings'));
+            $this->assertEquals([], $this->record->get_property('settings'), 'Case ' . $index);
+        }
     }
 
     /**
      * Test that return empty array of invalid settings set.
      *
-     * @dataProvider not_array_settings_data_provider
-     * @param mixed $settings Test settings.
+     * Iterates the provider cases directly so they run on PHPUnit 9.6 (Moodle 4.x) as well.
      */
-    public function test_export_empty_settings_if_they_are_not_array($settings): void {
-        $this->data->settings = $settings;
+    public function test_export_empty_settings_if_they_are_not_array(): void {
+        foreach (self::not_array_settings_data_provider() as $index => [$settings]) {
+            $this->data->settings = $settings;
 
-        $expected = new \stdClass();
-        $expected->id = null;
-        $expected->enabled = 0;
-        $expected->name = '';
-        $expected->type = '';
-        $expected->trackadmin = 0;
-        $expected->cleanurl = 0;
-        $expected->settings = [];
+            $expected = new \stdClass();
+            $expected->id = null;
+            $expected->enabled = 0;
+            $expected->name = '';
+            $expected->type = '';
+            $expected->trackadmin = 0;
+            $expected->cleanurl = 0;
+            $expected->settings = [];
 
-        $this->record = new record($this->data);
-        $this->assertEquals($expected, $this->record->export());
+            $this->record = new record($this->data);
+            $this->assertEquals($expected, $this->record->export(), 'Case ' . $index);
+        }
     }
 }
